@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="XYLab — An independent AI lab founded by Yidan Xia in Seattle, exploring how AI helps people make concrete decisions: event outfits, promotion incrementality, and turning business reading into shareable content." />
+<link rel="icon" href="data:," />
+<title>XYLab — Yidan Xia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdfcf9;
+    --bg-2:#f3f0e9;
+    --surface:#ffffff;
+    --ink:#131711;
+    --ink-2:#4a4f45;
+    --ink-3:#7a7f74;
+    --line:#e6e1d6;
+    --line-2:#d8d2c2;
+    --accent:#0f5c46;
+    --accent-2:#e9f2ed;
+    --accent-warm:#c96f2e;
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f110e;
+      --bg-2:#171a16;
+      --surface:#1a1d19;
+      --ink:#f2f0e9;
+      --ink-2:#c2c6bc;
+      --ink-3:#8e9387;
+      --line:#2a2e28;
+      --line-2:#363b34;
+      --accent:#6ec9a8;
+      --accent-2:#1e2e28;
+      --accent-warm:#e89a5a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button,[role="button"]{min-height:2.25rem}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    min-height:64px;padding:10px 0;gap:16px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0;
+  }
+  .brand-mark{
+    width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-weight:800;letter-spacing:-0.04em;font-size:15px;
+  }
+  .brand-text{display:flex;flex-direction:column;min-width:0}
+  .brand-name{font-weight:800;letter-spacing:-0.03em;font-size:20px;line-height:1;white-space:nowrap}
+  .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-top:3px;white-space:nowrap}
+  nav{display:flex;gap:6px;align-items:center;flex-shrink:0}
+  nav a{
+    text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-2);
+    padding:9px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;
+  }
+  nav a:hover{background:var(--bg-2);color:var(--ink)}
+  .nav-cta{
+    background:var(--ink)!important;color:var(--bg)!important;margin-left:6px;
+  }
+  @media(max-width:640px){
+    nav a:not(.nav-cta){display:none}
+    .brand-sub{display:none}
+    .header-inner{min-height:60px}
+    .nav-cta{margin-left:0;padding:10px 16px}
+  }
+
+  /* Hero */
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero-grid-bg{
+    position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px),linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(600px 400px at 20% 0%, black 0%, transparent 70%);
+  }
+  .hero-inner{position:relative}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-2);background:var(--surface);
+    padding:7px 12px 7px 8px;border-radius:999px;font-size:13px;font-weight:700;
+  }
+  .hero-eyebrow i{width:8px;height:8px;border-radius:50%;background:#22a06b;display:block;box-shadow:0 0 0 4px var(--accent-2)}
+  .hero h1{
+    margin:28px 0 0;
+    font-size:clamp(72px, 13vw, 148px);
+    line-height:.88;letter-spacing:-0.06em;font-weight:800;
+  }
+  .hero h1 span{font-weight:800;letter-spacing:-0.06em}
+  .hero-lede{
+    margin:26px 0 0;max-width:720px;
+    font-size:clamp(20px,2.6vw,28px);line-height:1.35;letter-spacing:-0.02em;font-weight:600;color:var(--ink);
+  }
+  .hero-lede em{font-family:"Newsreader", serif;font-weight:400}
+  .founder-strip{
+    margin-top:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;
+  }
+  .founder-card{
+    flex:1 1 320px;background:var(--ink);color:var(--bg);border-radius:16px;padding:20px 22px;
+    display:flex;justify-content:space-between;gap:16px;align-items:center;
+  }
+  .founder-card small{letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:800;opacity:.65}
+  .founder-card strong{display:block;font-size:22px;letter-spacing:-0.02em;line-height:1.15;margin-top:4px}
+  .founder-card p{margin:4px 0 0;font-size:14px;opacity:.75;line-height:1.5}
+  .founder-avatar{
+    width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:var(--bg);color:var(--ink);
+    display:grid;place-items:center;font-weight:800;font-size:18px;letter-spacing:-0.03em;
+  }
+  .hero-meta{
+    flex:1 1 260px;display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  }
+  .meta-box{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 18px}
+  .meta-box b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  .meta-box p{margin:6px 0 0;font-weight:700;font-size:15px;line-height:1.4}
+  @media(max-width:640px){.hero{padding:48px 0 40px}.hero-meta{grid-template-columns:1fr 1fr}}
+
+  /* Sections */
+  section{padding:64px 0}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+  .section-head h2{margin:0;font-size:32px;letter-spacing:-0.03em;line-height:1.1}
+  .section-head p{margin:0;max-width:440px;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:10px}
+  @media(max-width:700px){.section-head{flex-direction:column;align-items:start} section{padding:48px 0}}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+  .about-main{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  }
+  .about-main p{margin:0 0 16px;color:var(--ink-2);font-size:16.5px;line-height:1.75}
+  .about-main p:last-child{margin-bottom:0}
+  .about-main strong{color:var(--ink)}
+  .about-side{display:flex;flex-direction:column;gap:20px}
+  .side-card{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:var(--bg-2)}
+  .side-card h3{margin:0 0 12px;font-size:15px;letter-spacing:-0.01em}
+  .side-card ul{margin:0;padding:0;list-style:none}
+  .side-card li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+  .side-card li:first-child{border-top:0;padding-top:0}
+  .side-card li span{color:var(--ink-3);font-weight:500;text-align:right}
+
+  /* Focus */
+  .focus-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:900px){.focus-list{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.focus-list{grid-template-columns:1fr}}
+  .focus-item{
+    border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:18px;min-height:132px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .focus-item i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ink-3)}
+  .focus-item p{margin:14px 0 0;font-weight:700;line-height:1.35;letter-spacing:-0.01em;font-size:15px}
+
+  /* Projects */
+  .projects{border-top:1px solid var(--line)}
+  .project{
+    display:grid;grid-template-columns:56px 1fr auto;gap:20px;
+    padding:28px 0;border-bottom:1px solid var(--line);align-items:start;
+  }
+  @media(max-width:640px){.project{grid-template-columns:1fr} .project-num{display:none}}
+  .project-num{font-family:"Newsreader", serif;font-size:28px;color:var(--ink-3);line-height:1;padding-top:2px}
+  .project h3{margin:0;font-size:22px;letter-spacing:-0.02em;line-height:1.2;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .project h3 .cn{font-weight:500;color:var(--ink-2);font-size:18px}
+  .project-desc{margin:10px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.7;max-width:680px}
+  .project-tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12.5px;font-weight:600;border:1px solid var(--line);padding:6px 10px;border-radius:999px;background:var(--surface);color:var(--ink-2)}
+  .status{
+    font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:7px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .status-live{background:var(--accent-2);color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent)}
+  .status-proto{background:#fdf0e3;color:#9a5416;border:1px solid #f0d9bd}
+  @media(prefers-color-scheme:dark){.status-proto{background:#2e2116;color:#e8b07a;border-color:#4a3520}}
+  .status-private{background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line)}
+  .project-link{
+    display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:800;font-size:14px;text-decoration:none;
+    border-bottom:2px solid var(--ink);padding-bottom:2px;min-height:36px;
+  }
+  .project-link:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* Founder banner */
+  .founder-banner{
+    background:var(--ink);color:var(--bg);border-radius:24px;padding:36px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:32px;
+  }
+  @media(max-width:760px){.founder-banner{grid-template-columns:1fr;padding:28px}}
+  .founder-banner h2{margin:0;font-size:36px;letter-spacing:-0.03em;line-height:1.05}
+  .founder-banner h2 span{font-family:"Newsreader",serif;font-weight:400}
+  .founder-banner p{color:color-mix(in srgb, var(--bg) 75%, transparent);line-height:1.7;margin:16px 0 0}
+  .founder-facts{list-style:none;margin:0;padding:0}
+  .founder-facts li{padding:14px 0;border-bottom:1px solid color-mix(in srgb, var(--bg) 18%, transparent);display:flex;justify-content:space-between;gap:16px;font-size:14.5px}
+  .founder-facts li:first-child{padding-top:0}
+  .founder-facts b{opacity:.6;font-weight:600}
+  .founder-facts span{font-weight:700;text-align:right}
+
+  /* Footer / Links */
+  footer{border-top:1px solid var(--line);padding:36px 0 48px}
+  .footer-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:start}
+  .footer-brand{font-size:28px;font-weight:800;letter-spacing:-0.04em}
+  .footer-brand small{display:block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--ink-2);margin-top:6px}
+  .link-row{display:flex;gap:12px;flex-wrap:wrap}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;
+    border:1px solid var(--line-2);background:var(--surface);padding:12px 16px;border-radius:999px;min-height:44px;
+  }
+  .link-btn:hover{border-color:var(--ink)}
+  .fine{margin-top:28px;color:var(--ink-3);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="XYLab home">
+      <span class="brand-mark">XY</span>
+      <span class="brand-text">
+        <span class="brand-name">XYLab</span>
+        <span class="brand-sub">Independent AI Lab · Seattle</span>
+      </span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#founder">Founder</a>
+      <a class="nav-cta" href="#links">Connect ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow"><i></i> Independent practice · Est. by Yidan Xia · Seattle, WA</div>
+      <h1>XY<span>Lab</span></h1>
+      <p class="hero-lede">An independent AI lab exploring how AI helps people make <em>concrete decisions</em> — what to wear to an event, whether a promotion truly worked, how business reading becomes content worth sharing. XYLab builds consumer AI products — including an AI outfit-planning app and a local events discovery app — alongside retail decision tools.</p>
+
+      <div class="founder-strip">
+        <div class="founder-card">
+          <div>
+            <small>Founder</small>
+            <strong>Founder — Yidan Xia <span style="font-weight:500;opacity:.85">（一丹）</span></strong>
+            <p>Independent AI Developer · Customer Strategy Scientist at Nordstrom</p>
+          </div>
+          <div class="founder-avatar" aria-hidden="true">YX</div>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-box"><b>Based in</b><p>Seattle, Washington</p></div>
+          <div class="meta-box"><b>Focus</b><p>Consumer AI &amp; Retail Decision Tools</p></div>
+          <div class="meta-box"><b>Practice</b><p>Product · Agents · Measurement</p></div>
+          <div class="meta-box"><b>Type</b><p>Independent Lab</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="label">About XYLab</div>
+      <div class="section-head">
+        <h2>Designed and directed,<br>end to end.</h2>
+        <p>XYLab is where research, product thinking, and real systems meet — not demos for their own sake, but working AI products people can actually use.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-main">
+          <p><strong>Yidan Xia is the founder of XYLab and an independent AI developer.</strong> In her day job she is a Customer Strategy Scientist at Nordstrom, working on AI for customer marketing — customer modeling, causal analysis, experimentation, and marketing effectiveness.</p>
+          <p>XYLab is her independent practice, where she designs and directs AI systems end to end: <strong>product design, agent workflows, content pipelines, and validation.</strong> Each project starts from a real human problem — how a team makes a decision, how a dancer finds partners, how a busy person stays on top of everyday life — and is built into a system that can run, be checked, and be improved.</p>
+          <p>That combination matters: industry experience in measurement and customer strategy on one side, and hands-on building of multi-agent products on the other.</p>
+        </article>
+
+        <div class="about-side">
+          <div class="side-card">
+            <h3>At a glance</h3>
+            <ul>
+              <li>Lab <span>XYLab</span></li>
+              <li>Founder <span>Yidan Xia （一丹）</span></li>
+              <li>Location <span>Seattle, WA</span></li>
+              <li>Day role <span>Nordstrom — Customer Strategy</span></li>
+              <li>Domain <span>Customer Marketing &amp; AI</span></li>
+            </ul>
+          </div>
+          <div class="side-card" style="background:var(--accent-2);border-color:transparent">
+            <h3>How XYLab works</h3>
+            <ul>
+              <li style="border-color:color-mix(in srgb, var(--accent) 18%, transparent)">Frame the decision <span>Problem first</span></li>
+              <li style="border-color:color-mix(in srgb, var(--accent) 18%, transparent)">Build the system <span>Agents + product</span></li>
+              <li>Validate the output <span>Checks + evidence</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="label">Focus Areas</div>
+      <div class="focus-list">
+        <div class="focus-item"><i>01</i><p>Applied AI &amp;<br>Agent Systems</p></div>
+        <div class="focus-item"><i>02</i><p>Customer Marketing<br>&amp; Measurement</p></div>
+        <div class="focus-item"><i>03</i><p>Causal Inference &amp;<br>Experimentation</p></div>
+        <div class="focus-item"><i>04</i><p>AI Content<br>Production</p></div>
+        <div class="focus-item"><i>05</i><p>Multi-Agent<br>Workflows</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work" class="projects" style="padding-top:8px">
+    <div class="wrap">
+      <div class="label">Selected Work · CES 2027</div>
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>XYLab's project line-up for CES 2027. Every project is a personal prototype in self-use testing, and each status is labelled as it stands — live systems, research prototypes, and builds still being verified are not the same thing.</p>
+      </div>
+      <p style="margin:-8px 0 8px"><a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/" target="_blank" rel="noopener">Project Demos — public interactive demos using simulated data or fictional material ↗</a></p>
+
+      <article class="project">
+        <div class="project-num">01</div>
+        <div>
+          <h3>Fashion Ecosystem</h3>
+          <p class="project-desc">Starts from one everyday question — “What do I wear to this event?” — and connects the whole chain: discovering Seattle events, finding outfit inspiration, a digital closet that plans what to wear, post-wear reviews that feed the next recommendation, and reselling pieces that no longer get worn, with live listings managed across Depop, eBay, Poshmark and Mercari. A working example of XYLab's consumer-technology direction, in daily personal use; public demos use anonymised samples, and the code is public on GitHub.</p>
+          <div class="project-tags"><span class="tag">Event discovery</span><span class="tag">Digital closet</span><span class="tag">Wear review</span><span class="tag">Resale agent</span><span class="tag">Multi-agent</span></div>
+          <a class="project-link" href="https://github.com/sunny-xia-ada/grok-bot-workspace" target="_blank" rel="noopener">Public code on GitHub ↗</a>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/fashion/" target="_blank" rel="noopener" style="margin-left:18px">Explore the fashion workflow ↗</a>
+        </div>
+        <span class="status status-live">● Live · Personal System</span>
+      </article>
+
+      <article class="project">
+        <div class="project-num">02</div>
+        <div>
+          <h3>Ada Causal Lab</h3>
+          <p class="project-desc">Helps retail analysts judge how much incremental lift a promotion or assortment change actually drove — and whether the number can be trusted. The public demo below is an assortment simulation on simulated data, built around one question: why does the same garment sell to one customer and not another? Choose products and customers, watch a purchase-probability model estimate purchase intent, then propose improvements to the assortment and product information. The original full version remains private (login required) and is not linked here. A full public case study and result screenshots are still to come.</p>
+          <div class="project-tags"><span class="tag">Causal inference</span><span class="tag">Incrementality</span><span class="tag">Assortment simulation</span><span class="tag">Purchase probability</span><span class="tag">Experiment checks</span></div>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/causal/" target="_blank" rel="noopener">Try the assortment simulation ↗</a>
+        </div>
+        <span class="status status-proto">Research Prototype</span>
+      </article>
+
+      <article class="project">
+        <div class="project-num">03</div>
+        <div>
+          <h3>Decision Studio</h3>
+          <p class="project-desc">A simulated e-commerce store you run yourself: choose the assortment, set prices, launch marketing — and watch how those choices move consumer demand, inventory and profit. Decision Studio is where strategies get tried; Ada Causal Lab is where real-world effects get verified. A public interactive demo is now available below — it runs on simulated results — while the data link between the two is still being validated.</p>
+          <div class="project-tags"><span class="tag">Simulation</span><span class="tag">Pricing &amp; assortment</span><span class="tag">Consumer choice</span><span class="tag">Inventory &amp; profit</span></div>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/decision/" target="_blank" rel="noopener">Public demo — simulated results ↗</a>
+        </div>
+        <span class="status status-proto">Prototype · Demo in Verification</span>
+      </article>
+
+      <article class="project">
+        <div class="project-num">04</div>
+        <div>
+          <h3>AI Business Issue</h3>
+          <p class="project-desc">For founders and product teams: each issue starts from a real business case and distils one AI product decision that can actually be tested — the question, the options, and what evidence would settle it. Published as the bilingual podcast Yidan's Business Notes （一丹的商业手记）, where every episode turns a real business decision into a 12–18 minute narrated story with a reusable framework, on Spotify, YouTube, and Xiaoyuzhou.</p>
+          <div class="project-tags"><span class="tag">Business cases</span><span class="tag">Testable decisions</span><span class="tag">Podcast</span><span class="tag">Bilingual</span></div>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/business/" target="_blank" rel="noopener">Interactive handbook ↗</a>
+        </div>
+        <span class="status status-live">● Live</span>
+      </article>
+
+      <article class="project">
+        <div class="project-num">05</div>
+        <div>
+          <h3>Studio <span class="cn">个人 AI 学习与内容生产工作台</span></h3>
+          <p class="project-desc">A personal AI learning &amp; content-production workbench: business reading, commute audio and study notes organised in one place, feeding finished output — the shortest path from one article to one published podcast episode or article. It connects scheduled business research, knowledge management and bilingual content production. Mobile demo, access and shareable outputs are still being verified.</p>
+          <div class="project-tags"><span class="tag">React · TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">D1 / SQLite · R2</span><span class="tag">MCP</span></div>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/learning/" target="_blank" rel="noopener">Public demo — fictional material ↗</a>
+        </div>
+        <span class="status status-private">Private Project</span>
+      </article>
+
+      <article class="project">
+        <div class="project-num">06</div>
+        <div>
+          <h3>Annual Review Studio <span class="cn">MY LIFE, MY DEFINITION</span></h3>
+          <p class="project-desc">A personal year-in-review studio: a structured workbench for looking back over a year of your own life and writing the review on your own terms. Its privacy design is deliberate — the public GitHub repository holds only the blank version and the code, with no personal review content in it. Your own content stays on your own devices and is loaded locally via import when you sit down to work.</p>
+          <div class="project-tags"><span class="tag">Year in review</span><span class="tag">Personal system</span><span class="tag">Local-first</span><span class="tag">Privacy by design</span></div>
+          <a class="project-link" href="https://github.com/sunny-xia-ada/claude" target="_blank" rel="noopener">Public code on GitHub ↗</a>
+        </div>
+        <span class="status status-live">● Live · Personal System</span>
+      </article>
+
+      <article class="project">
+        <div class="project-num">07</div>
+        <div>
+          <h3>Dance Plaza <span class="cn">随舞广场</span></h3>
+          <p class="project-desc">A social dance app pairing a practice player with a community plaza: dancers save dances, join troupes, and form one-song teams by song, city and goal. Product concept, spec and validation plan by Yidan.</p>
+          <div class="project-tags"><span class="tag">Social product</span><span class="tag">Practice player</span><span class="tag">Community</span></div>
+          <a class="project-link" href="https://kpop-mirror-dance-plaza.lovable.app" target="_blank" rel="noopener">Open web app ↗</a>
+        </div>
+        <span class="status status-live">● Live Web App</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section id="founder" style="padding-top:0">
+    <div class="wrap">
+      <div class="founder-banner">
+        <div>
+          <div class="label" style="color:var(--accent)">Founder</div>
+          <h2>Yidan Xia <span>（一丹）</span><br>Founder, XYLab</h2>
+          <p>Customer Strategy Scientist at Nordstrom by day — working on customer modeling, causal analysis, experimentation and marketing effectiveness. Independent AI developer through XYLab, building applied systems for customer marketing, content, and everyday life from Seattle.</p>
+        </div>
+        <ul class="founder-facts">
+          <li><b>Name</b><span>Yidan Xia （一丹）</span></li>
+          <li><b>Role</b><span>Founder — XYLab</span></li>
+          <li><b>Based</b><span>Seattle, WA</span></li>
+          <li><b>Expertise</b><span>Customer Marketing &amp; AI</span></li>
+          <li><b>Practice</b><span>Independent AI Developer</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="links">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        XYLab
+        <small>Founder — Yidan Xia （一丹） · Seattle, WA</small>
+      </div>
+      <div class="link-row">
+        <a class="link-btn" href="https://github.com/sunny-xia-ada" target="_blank" rel="noopener">GitHub — sunny-xia-ada ↗</a>
+        <a class="link-btn" href="https://www.linkedin.com/in/yidanxia" target="_blank" rel="noopener">LinkedIn — Yidan Xia ↗</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© XYLab — Independent AI lab by Yidan Xia.</span>
+      <span>Applied AI · Customer Marketing · Causal Inference · Content Systems</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
