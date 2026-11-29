@@ -219,6 +219,62 @@
   .founder-facts b{opacity:.6;font-weight:600}
   .founder-facts span{font-weight:700;text-align:right}
 
+  /* In development */
+  .dev-group{margin-top:40px}
+  .dev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:900px){.dev-grid{grid-template-columns:1fr}}
+  .dev-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+  .dev-top{display:flex;justify-content:space-between;gap:10px;align-items:start;flex-wrap:wrap}
+  .dev-card h3{margin:0;font-size:17px;letter-spacing:-0.01em;line-height:1.3}
+  .dev-card h3 .cn{display:block;font-weight:500;color:var(--ink-3);font-size:13px;margin-top:2px}
+  .dev-card .status{font-size:10.5px;padding:5px 8px}
+  .dev-card p{margin:10px 0 0;color:var(--ink-2);font-size:14px;line-height:1.6;flex:1}
+  .dev-card .project-link{align-self:flex-start;font-size:13px}
+
+  /* Twin CTA */
+  .twin-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+  .twin-cta span{font-size:13.5px;color:color-mix(in srgb, var(--bg) 65%, transparent);flex:1 1 220px;line-height:1.5}
+  .twin-btn{
+    font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;border:0;border-radius:999px;
+    padding:12px 18px;min-height:44px;background:var(--bg);color:var(--ink);
+  }
+  .twin-btn:hover{background:var(--accent-2)}
+
+  /* Contact */
+  .contact-card{
+    border:1px solid var(--line);background:var(--bg-2);border-radius:24px;padding:32px;
+    display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;
+  }
+  .contact-card h2{margin:0;font-size:30px;letter-spacing:-0.03em;line-height:1.1}
+  .contact-card p{margin:10px 0 0;color:var(--ink-2)}
+  .link-primary{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+
+  /* Twin chat panel */
+  .twin-fab{
+    position:fixed;right:20px;bottom:20px;z-index:40;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px;
+    background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 18px;min-height:44px;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+  }
+  .twin-panel{
+    position:fixed;right:20px;bottom:76px;z-index:41;width:min(380px, calc(100vw - 32px));height:min(520px, calc(100vh - 120px));
+    background:var(--surface);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);
+    display:none;flex-direction:column;overflow:hidden;
+  }
+  .twin-panel.open{display:flex}
+  @media(max-width:480px){.twin-panel{right:16px;bottom:72px}.twin-fab{right:16px;bottom:16px}}
+  .twin-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .twin-head strong{font-size:15px;letter-spacing:-0.01em}
+  .twin-head small{display:block;color:var(--ink-3);font-size:12px;font-weight:600}
+  .twin-close{border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:18px;cursor:pointer;min-width:36px}
+  .twin-body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  .twin-msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .twin-msg.bot{background:var(--bg-2);align-self:flex-start;border-bottom-left-radius:4px}
+  .twin-msg.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+  .twin-msg.err{background:#fde8e4;color:#7a2416}
+  .twin-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  .twin-form input{flex:1;min-width:0;font:inherit;font-size:14.5px;padding:10px 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink)}
+  .twin-form button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:0 16px;background:var(--ink);color:var(--bg);cursor:pointer}
+
   /* Footer / Links */
   footer{border-top:1px solid var(--line);padding:36px 0 48px}
   .footer-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:start}
@@ -248,7 +304,8 @@
       <a href="#about">About</a>
       <a href="#work">Work</a>
       <a href="#founder">Founder</a>
-      <a class="nav-cta" href="#links">Connect ↗</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#twin" onclick="openTwin();return false;">Ask my AI twin</a>
     </nav>
   </div>
 </header>
@@ -266,7 +323,7 @@
         <div class="founder-card">
           <div>
             <small>Founder</small>
-            <strong>Founder — Yidan Xia <span style="font-weight:500;opacity:.85">（一丹）</span></strong>
+            <strong>Yidan Xia <span style="font-weight:500;opacity:.85">（一丹）</span></strong>
             <p>Independent AI Developer · Customer Strategy Scientist at Nordstrom</p>
           </div>
           <div class="founder-avatar" aria-hidden="true">YX</div>
@@ -338,10 +395,10 @@
   <!-- PROJECTS -->
   <section id="work" class="projects" style="padding-top:8px">
     <div class="wrap">
-      <div class="label">Selected Work · CES 2027</div>
+      <div class="label">Selected Work</div>
       <div class="section-head">
         <h2>Projects</h2>
-        <p>XYLab's project line-up for CES 2027. Every project is a personal prototype in self-use testing, and each status is labelled as it stands — live systems, research prototypes, and builds still being verified are not the same thing.</p>
+        <p>Working AI products XYLab has designed and built, from a consumer fashion system to a business podcast and a social dance app. Each one carries its current status.</p>
       </div>
       <p style="margin:-8px 0 8px"><a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/" target="_blank" rel="noopener">Project Demos — public interactive demos using simulated data or fictional material ↗</a></p>
 
@@ -360,28 +417,6 @@
       <article class="project">
         <div class="project-num">02</div>
         <div>
-          <h3>Ada Causal Lab</h3>
-          <p class="project-desc">Helps retail analysts judge how much incremental lift a promotion or assortment change actually drove — and whether the number can be trusted. The public demo below is an assortment simulation on simulated data, built around one question: why does the same garment sell to one customer and not another? Choose products and customers, watch a purchase-probability model estimate purchase intent, then propose improvements to the assortment and product information. The original full version remains private (login required) and is not linked here. A full public case study and result screenshots are still to come.</p>
-          <div class="project-tags"><span class="tag">Causal inference</span><span class="tag">Incrementality</span><span class="tag">Assortment simulation</span><span class="tag">Purchase probability</span><span class="tag">Experiment checks</span></div>
-          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/causal/" target="_blank" rel="noopener">Try the assortment simulation ↗</a>
-        </div>
-        <span class="status status-proto">Research Prototype</span>
-      </article>
-
-      <article class="project">
-        <div class="project-num">03</div>
-        <div>
-          <h3>Decision Studio</h3>
-          <p class="project-desc">A simulated e-commerce store you run yourself: choose the assortment, set prices, launch marketing — and watch how those choices move consumer demand, inventory and profit. Decision Studio is where strategies get tried; Ada Causal Lab is where real-world effects get verified. A public interactive demo is now available below — it runs on simulated results — while the data link between the two is still being validated.</p>
-          <div class="project-tags"><span class="tag">Simulation</span><span class="tag">Pricing &amp; assortment</span><span class="tag">Consumer choice</span><span class="tag">Inventory &amp; profit</span></div>
-          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/decision/" target="_blank" rel="noopener">Public demo — simulated results ↗</a>
-        </div>
-        <span class="status status-proto">Prototype · Demo in Verification</span>
-      </article>
-
-      <article class="project">
-        <div class="project-num">04</div>
-        <div>
           <h3>AI Business Issue</h3>
           <p class="project-desc">For founders and product teams: each issue starts from a real business case and distils one AI product decision that can actually be tested — the question, the options, and what evidence would settle it. Published as the bilingual podcast Yidan's Business Notes （一丹的商业手记）, where every episode turns a real business decision into a 12–18 minute narrated story with a reusable framework, on Spotify, YouTube, and Xiaoyuzhou.</p>
           <div class="project-tags"><span class="tag">Business cases</span><span class="tag">Testable decisions</span><span class="tag">Podcast</span><span class="tag">Bilingual</span></div>
@@ -391,18 +426,18 @@
       </article>
 
       <article class="project">
-        <div class="project-num">05</div>
+        <div class="project-num">03</div>
         <div>
-          <h3>Studio <span class="cn">个人 AI 学习与内容生产工作台</span></h3>
-          <p class="project-desc">A personal AI learning &amp; content-production workbench: business reading, commute audio and study notes organised in one place, feeding finished output — the shortest path from one article to one published podcast episode or article. It connects scheduled business research, knowledge management and bilingual content production. Mobile demo, access and shareable outputs are still being verified.</p>
-          <div class="project-tags"><span class="tag">React · TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">D1 / SQLite · R2</span><span class="tag">MCP</span></div>
-          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/learning/" target="_blank" rel="noopener">Public demo — fictional material ↗</a>
+          <h3>Dance Plaza <span class="cn">随舞广场</span></h3>
+          <p class="project-desc">A social dance app pairing a practice player with a community plaza: dancers save dances, join troupes, and form one-song teams by song, city and goal. Product concept, spec and validation plan by Yidan.</p>
+          <div class="project-tags"><span class="tag">Social product</span><span class="tag">Practice player</span><span class="tag">Community</span></div>
+          <a class="project-link" href="https://kpop-mirror-dance-plaza.lovable.app" target="_blank" rel="noopener">Open web app ↗</a>
         </div>
-        <span class="status status-private">Private Project</span>
+        <span class="status status-live">● Live Web App</span>
       </article>
 
       <article class="project">
-        <div class="project-num">06</div>
+        <div class="project-num">04</div>
         <div>
           <h3>Annual Review Studio <span class="cn">MY LIFE, MY DEFINITION</span></h3>
           <p class="project-desc">A personal year-in-review studio: a structured workbench for looking back over a year of your own life and writing the review on your own terms. Its privacy design is deliberate — the public GitHub repository holds only the blank version and the code, with no personal review content in it. Your own content stays on your own devices and is loaded locally via import when you sit down to work.</p>
@@ -412,16 +447,26 @@
         <span class="status status-live">● Live · Personal System</span>
       </article>
 
-      <article class="project">
-        <div class="project-num">07</div>
-        <div>
-          <h3>Dance Plaza <span class="cn">随舞广场</span></h3>
-          <p class="project-desc">A social dance app pairing a practice player with a community plaza: dancers save dances, join troupes, and form one-song teams by song, city and goal. Product concept, spec and validation plan by Yidan.</p>
-          <div class="project-tags"><span class="tag">Social product</span><span class="tag">Practice player</span><span class="tag">Community</span></div>
-          <a class="project-link" href="https://kpop-mirror-dance-plaza.lovable.app" target="_blank" rel="noopener">Open web app ↗</a>
+      <div class="dev-group">
+        <div class="label" style="color:var(--ink-3)">In development</div>
+        <div class="dev-grid">
+        <article class="dev-card">
+          <div class="dev-top"><h3>Ada Causal Lab</h3><span class="status status-proto">Research Prototype</span></div>
+          <p>Helps retail analysts judge how much incremental lift a promotion or assortment change actually drove, and whether the number can be trusted. The public demo is an assortment simulation on simulated data: choose products and customers, see a purchase-probability model estimate purchase intent, then propose improvements.</p>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/causal/" target="_blank" rel="noopener">Try the assortment simulation ↗</a>
+        </article>
+        <article class="dev-card">
+          <div class="dev-top"><h3>Decision Studio</h3><span class="status status-proto">Prototype</span></div>
+          <p>A simulated e-commerce store you run yourself: choose the assortment, set prices, launch marketing, and watch how those choices move demand, inventory and profit. Decision Studio is where strategies get tried; Ada Causal Lab is where real-world effects get checked.</p>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/decision/" target="_blank" rel="noopener">Public demo — simulated results ↗</a>
+        </article>
+        <article class="dev-card">
+          <div class="dev-top"><h3>Studio <span class="cn">个人 AI 学习与内容生产工作台</span></h3><span class="status status-proto">Private build · Public demo</span></div>
+          <p>A personal AI learning and content-production workbench: business reading, commute audio and study notes in one place, feeding finished podcast episodes and articles. Built with React, TypeScript, Cloudflare Workers, D1, R2 and MCP.</p>
+          <a class="project-link" href="https://xylab-project-demos.loopyjjj.chatgpt.site/learning/" target="_blank" rel="noopener">Public demo — fictional material ↗</a>
+        </article>
         </div>
-        <span class="status status-live">● Live Web App</span>
-      </article>
+      </div>
 
     </div>
   </section>
@@ -434,6 +479,10 @@
           <div class="label" style="color:var(--accent)">Founder</div>
           <h2>Yidan Xia <span>（一丹）</span><br>Founder, XYLab</h2>
           <p>Customer Strategy Scientist at Nordstrom by day — working on customer modeling, causal analysis, experimentation and marketing effectiveness. Independent AI developer through XYLab, building applied systems for customer marketing, content, and everyday life from Seattle.</p>
+          <div id="twin" class="twin-cta">
+            <button type="button" class="twin-btn" onclick="openTwin()">Ask my AI twin ↗</button>
+            <span>An AI agent trained on Yidan's background. Ask it about XYLab, causal inference or dance.</span>
+          </div>
         </div>
         <ul class="founder-facts">
           <li><b>Name</b><span>Yidan Xia （一丹）</span></li>
@@ -442,6 +491,24 @@
           <li><b>Expertise</b><span>Customer Marketing &amp; AI</span></li>
           <li><b>Practice</b><span>Independent AI Developer</span></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <div class="label">Contact</div>
+          <h2>Work with XYLab</h2>
+          <p>For partnerships, demos or press, reach Yidan directly.</p>
+        </div>
+        <div class="link-row">
+          <!-- TODO(contact): replace with the confirmed business email before merging -->
+          <a class="link-btn link-primary" href="mailto:CONTACT_EMAIL_TBD">✉ CONTACT_EMAIL_TBD</a>
+          <a class="link-btn" href="https://www.linkedin.com/in/yidanxia" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -458,6 +525,7 @@
       <div class="link-row">
         <a class="link-btn" href="https://github.com/sunny-xia-ada" target="_blank" rel="noopener">GitHub — sunny-xia-ada ↗</a>
         <a class="link-btn" href="https://www.linkedin.com/in/yidanxia" target="_blank" rel="noopener">LinkedIn — Yidan Xia ↗</a>
+        <a class="link-btn" href="../" target="_blank" rel="noopener">Personal site ↗</a>
       </div>
     </div>
     <div class="fine">
@@ -466,6 +534,73 @@
     </div>
   </div>
 </footer>
+
+<button type="button" class="twin-fab" onclick="toggleTwin()" aria-controls="twin-panel">Ask my AI twin</button>
+<div class="twin-panel" id="twin-panel" role="dialog" aria-label="Chat with Yidan's AI twin">
+  <div class="twin-head">
+    <div><strong>Yidan's AI twin</strong><small>An AI agent. Answers may not be exact.</small></div>
+    <button type="button" class="twin-close" onclick="toggleTwin()" aria-label="Close">✕</button>
+  </div>
+  <div class="twin-body" id="twin-body">
+    <div class="twin-msg bot">Hi, I'm Yidan's AI twin. Ask me about XYLab, its projects, causal inference, or dance.</div>
+  </div>
+  <form class="twin-form" id="twin-form">
+    <input id="twin-input" type="text" placeholder="Ask a question…" autocomplete="off" aria-label="Your question">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  // Connects to the same Digital Twin backend as the personal site (main.py on Render).
+  const TWIN_API = 'https://personal-website-lkwz.onrender.com/api/chat';
+  const twinPanel = document.getElementById('twin-panel');
+  const twinBody = document.getElementById('twin-body');
+  const twinInput = document.getElementById('twin-input');
+  const twinSession = 'xylab-' + Math.random().toString(36).slice(2, 9);
+  let twinWoken = false;
+
+  function openTwin(){ twinPanel.classList.add('open'); twinInput.focus(); }
+  function toggleTwin(){ twinPanel.classList.contains('open') ? twinPanel.classList.remove('open') : openTwin(); }
+
+  function addTwinMsg(text, cls){
+    const d = document.createElement('div');
+    d.className = 'twin-msg ' + cls;
+    d.textContent = text;
+    twinBody.appendChild(d);
+    twinBody.scrollTop = twinBody.scrollHeight;
+    return d;
+  }
+
+  document.getElementById('twin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = twinInput.value.trim();
+    if (!text) return;
+    addTwinMsg(text, 'me');
+    twinInput.value = '';
+    twinInput.disabled = true;
+    const wait = addTwinMsg(twinWoken ? 'Typing…' : 'Waking up the twin. The first reply can take up to a minute…', 'bot');
+    try {
+      const res = await fetch(TWIN_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, session_id: twinSession })
+      });
+      const data = await res.json().catch(() => ({}));
+      wait.remove();
+      if (!res.ok || !data.reply) throw new Error('bad response');
+      twinWoken = true;
+      addTwinMsg(data.reply, 'bot');
+    } catch (err) {
+      wait.remove();
+      addTwinMsg("The twin isn't reachable right now. Please try again in a moment, or use the contact details on this page.", 'bot err');
+    } finally {
+      twinInput.disabled = false;
+      twinInput.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') twinPanel.classList.remove('open'); });
+</script>
 
 </body>
 </html>
